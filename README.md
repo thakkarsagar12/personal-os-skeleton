@@ -5,7 +5,7 @@
 <h1 align="center">Personal OS Skeleton</h1>
 
 <p align="center">
-  A privacy-safe, forkable <strong>Personal OS</strong> for Claude Code, Codex and Antigravity — your life as a multi-agent markdown system.
+  A privacy-safe, forkable <strong>Personal OS</strong> for Claude Code, Codex and Antigravity. Plain markdown files plus agents that plan your day, keep your notes and track your study.
 </p>
 
 <p align="center">
@@ -19,7 +19,15 @@
 
 ## Why this exists
 
-Most personal-knowledge systems leak data when you share or publish them. This skeleton ships with a **layered privacy defence** — a regex scanner (`scan-core.sh`), a fail-closed pre-push hook, and an opt-in CI workflow — that an independent review stress-tested against the maintainer's own data. The review caught gaps that self-checks missed: binary files skipped by naive scanners, a fail-open code path, and a name embedded in a commit template. All three are now gated. The result is a repo you can fork, fill, and push without worrying about what leaks.
+I run my own life from a private version of this repo. To publish it, I had to remove my name, family and employer, and make sure a fork can never leak them.
+
+My own checks were not enough. An independent review, run against my real data, found 3 leaks they missed:
+
+1. The scanner skipped binary files.
+2. One code path failed open: if the scanner crashed, the push went ahead.
+3. My name was inside a commit message template.
+
+All 3 are now blocked by three separate gates: a regex scanner (`scan-core.sh`), a pre-push hook that fails closed, and an opt-in CI workflow. You can fork this repo, fill it with your life, and push it without leaking what you put in.
 
 ---
 
@@ -27,11 +35,12 @@ Most personal-knowledge systems leak data when you share or publish them. This s
 
 | Capability | What you get |
 |------------|-------------|
-| **Semantic memory** | Postgres + Qdrant semantic recall — conversations indexed, searchable by meaning |
-| **Multi-agent orchestrator** | Master orchestrator → domain leads → specialists; mirrors how humans delegate |
-| **Focus modes** | `/focus [domains/combo]` activates one or more domains at once (`decide`, `deep-work`, `full`, …) |
+| **Plain markdown** | Every task, note and plan is a `.md` file. No app, no lock-in, works in any editor |
+| **Multi-agent orchestrator** | Master orchestrator, then domain leads, then specialists |
+| **Focus modes** | `/focus [domains/combo]` activates one or more domains at once (`decide`, `deep-work`, `full`, ...) |
 | **`make init` + `/init-os`** | One command to hook up git and one slash command to personalise domains, goals, and rules |
-| **Privacy shipped** | Scanner + fail-closed pre-push hook + opt-in CI workflow — three independent gates |
+| **Privacy shipped** | Scanner + fail-closed pre-push hook + opt-in CI workflow: three independent gates |
+| **Semantic memory (optional)** | Postgres + Qdrant recall by meaning. Off by default; plain files work without it |
 
 ---
 
@@ -55,7 +64,7 @@ One set of files serves every tool. Edit `AGENTS.md` and `.agents/skills/` only.
 
 | Tool | Instructions | Skills | Run a command |
 |------|--------------|--------|---------------|
-| Claude Code | `CLAUDE.md` → imports `AGENTS.md` | `.claude/skills` → symlink to `.agents/skills` | `/morning` |
+| Claude Code | `CLAUDE.md` imports `AGENTS.md` | `.claude/skills` is a symlink to `.agents/skills` | `/morning` |
 | Codex | `AGENTS.md` | `.agents/skills` | `$morning` |
 | Antigravity | `AGENTS.md` | `.agents/skills` | `/morning` |
 
@@ -69,16 +78,16 @@ Other tools that read `AGENTS.md` (Cursor, Copilot, ...) get the instructions to
 
 ```bash
 # 1. Clone (or fork) and initialise
-git clone <your-fork-url> my-personal-os
+git clone https://github.com/thakkarsagar12/personal-os-skeleton my-personal-os
 cd my-personal-os
-make init          # runs setup.sh — installs git hook, checks deps
+make init          # runs setup.sh: installs git hook, checks deps
 
 # 2. Open your agent in the folder
 claude             # or: codex / agy
 
 # 3. Personalise
 # Inside your agent, run (Codex: use $ instead of /):
-/init-os           # guided setup — fills in your name, domains, goal
+/init-os           # guided setup: fills in your name, domains, goal
 # Then start your first day:
 /morning           # daily briefing
 /capture [text]    # quick-capture anything
@@ -89,7 +98,7 @@ claude             # or: codex / agy
 
 ## Privacy stance
 
-**This skeleton ships zero personal data.** Your fork is yours — keep it that way.
+**This skeleton ships zero personal data.** Your fork is yours. Keep it that way.
 
 Before publishing or sharing your fork, run:
 
@@ -118,14 +127,14 @@ See [`PRIVACY.md`](PRIVACY.md) for the full discipline.
 
 | Command | Purpose |
 |---------|---------|
-| `/morning` | Daily briefing — tasks, calendar, habits |
+| `/morning` | Daily briefing: tasks, calendar, habits |
 | `/evening` | End-of-day review |
 | `/capture [text]` | Quick-capture to `second-brain/inbox/` |
-| `/task [...]` | Task management — add, list, done, next |
+| `/task [...]` | Task management: add, list, done, next |
 | `/focus [domain]` | Activate one or more domains |
 | `/backlinks [entity]` | Show files referencing an entity |
-| `/lint` | Knowledge-base audit — orphans, stale dates |
-| `/weekly-review` | Weekly summary — wins, misses, patterns |
+| `/lint` | Knowledge-base audit: orphans, stale dates |
+| `/weekly-review` | Weekly summary: wins, misses, patterns |
 
 ---
 
@@ -153,7 +162,7 @@ See [`PRIVACY.md`](PRIVACY.md) for the full discipline.
 ## Requirements
 
 - One agent CLI: Claude Code, Codex or Antigravity
-- `bash`, `git`, `python3` (≥ 3.10 recommended)
+- `bash`, `git`, `python3` (3.10 or newer recommended)
 - Optional: Docker (for memory DB), MCP servers (calendar, email, etc.)
 
 See [`docs/RECOMMENDED-TOOLING.md`](docs/RECOMMENDED-TOOLING.md) for the full optional stack.
@@ -162,4 +171,4 @@ See [`docs/RECOMMENDED-TOOLING.md`](docs/RECOMMENDED-TOOLING.md) for the full op
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Replace `{{YEAR}}` and `{{USER_NAME}}` before publishing your fork.
+MIT, see [`LICENSE`](LICENSE). Put your own name in `LICENSE` before you publish your fork.
