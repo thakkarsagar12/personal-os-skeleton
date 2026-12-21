@@ -44,7 +44,7 @@ If `make init` finishes without errors, infra is ready.
 claude  # or open the Claude Code desktop app and navigate to this folder
 ```
 
-Claude Code will read `CLAUDE.md` automatically. You will see the three-domain architecture
+Your agent reads `AGENTS.md` automatically (Claude Code reaches it through `CLAUDE.md`). You will see the three-domain architecture
 loaded: Daily Ops, Second Brain, and Study.
 
 ---
@@ -67,7 +67,7 @@ all in one session:
 - Which rule modules to enable (elimination, wellbeing-calibrator, spaced-repetition, date-awareness)
 - Your first study track name (`{{TRACK_NAME}}`)
 
-It writes the filled values to `CLAUDE.md`, `system/goal-compass.md`, `study/roadmap.template.md`,
+It writes the filled values to `AGENTS.md`, `system/goal-compass.md`, `study/roadmap.template.md`,
 and the domain `_index.md` files.
 
 After `/init-os` completes, run:

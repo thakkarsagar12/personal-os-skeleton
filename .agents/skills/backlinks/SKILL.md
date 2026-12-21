@@ -72,7 +72,7 @@ Found N references across M files.
 ...
 
 ### (root) (N)
-- `CLAUDE.md:34` — "see [[ProjectAlpha]] for context"
+- `AGENTS.md:34` — "see [[ProjectAlpha]] for context"
 ```
 
 If no results: `No [[wiki-link]] references found for "{{entity}}".`

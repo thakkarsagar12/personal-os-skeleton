@@ -14,7 +14,7 @@ display, and verify the system is consistent.
 
 | File | Purpose | Critical |
 |------|---------|----------|
-| `CLAUDE.md` | Master instructions — domains, agents, commands, rules summary | yes |
+| `AGENTS.md` | Master instructions — domains, agents, commands, rules summary | yes |
 | `system/rules.md` | Rule framework overview + module index | yes |
 | `system/rules/elimination.md` | Opt-in: weekly priority cap + backlog overflow | no |
 | `system/rules/wellbeing-calibrator.md` | Opt-in: energy/stress-adaptive task load | no |
@@ -55,7 +55,7 @@ Agents live in `.claude/agents/`.
 
 ## Skill Definitions
 
-Skills live in `.claude/skills/`.
+Skills live in `.agents/skills/`.
 
 | Skill | Purpose |
 |-------|---------|
@@ -117,15 +117,15 @@ Skills live in `.claude/skills/`.
 
 | Command | Defined In |
 |---------|-----------|
-| `/morning` | `.claude/skills/morning/` |
-| `/evening` | `.claude/skills/evening/` |
-| `/weekly-review` | `.claude/skills/weekly-review/` |
-| `/capture` | `.claude/skills/capture/` |
-| `/task` | `.claude/skills/task/` |
-| `/focus` | `.claude/skills/focus/` |
-| `/backlinks` | `.claude/skills/backlinks/` |
-| `/lint` | `.claude/skills/lint/` |
-| `/init-os` | `.claude/skills/init-os/` (one-time personalizer — setup-only, not daily-use) |
+| `/morning` | `.agents/skills/morning/` |
+| `/evening` | `.agents/skills/evening/` |
+| `/weekly-review` | `.agents/skills/weekly-review/` |
+| `/capture` | `.agents/skills/capture/` |
+| `/task` | `.agents/skills/task/` |
+| `/focus` | `.agents/skills/focus/` |
+| `/backlinks` | `.agents/skills/backlinks/` |
+| `/lint` | `.agents/skills/lint/` |
+| `/init-os` | `.agents/skills/init-os/` (one-time personalizer — setup-only, not daily-use) |
 
 ---
 

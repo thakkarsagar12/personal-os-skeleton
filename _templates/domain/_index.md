@@ -49,7 +49,7 @@ One-sentence description of what this domain covers.
 ## Skills
 
 <!-- List every slash command that belongs to this domain.
-     Each skill must be created in .claude/skills/<skill-name>/SKILL.md. -->
+     Each skill must be created in .agents/skills/<skill-name>/SKILL.md. -->
 
 | Skill | Trigger | Purpose |
 |-------|---------|---------|
@@ -83,8 +83,8 @@ One-sentence description of what this domain covers.
 - [ ] **Create domain lead agent** — copy `_templates/agent.template.md` to `.claude/agents/{{DOMAIN_NAME}}-lead.md`; set `name: {{DOMAIN_NAME}}-lead`
 - [ ] **Create specialist agent(s)** — one `.claude/agents/<specialist>.md` per specialist; wire them under the lead
 - [ ] **Add focus key to `system/active-context.md`** — pick a short key (e.g. `{{DOMAIN_NAME}}`) and add it to the active-context domain list
-- [ ] **Add focus key to `CLAUDE.md` Focus System table** — document the key and its combos
+- [ ] **Add focus key to `AGENTS.md` Focus System table** — document the key and its combos
 - [ ] **Wire under master-orchestrator** — add the lead to the routing table in `.claude/agents/master-orchestrator.md`
-- [ ] **Create at least one skill** — copy `_templates/skill.template.md` to `.claude/skills/<skill-name>/SKILL.md`; register it in this `_index.md` skills table
+- [ ] **Create at least one skill** — copy `_templates/skill.template.md` to `.agents/skills/<skill-name>/SKILL.md`; register it in this `_index.md` skills table
 - [ ] **Create the directory structure** — `mkdir -p {{DOMAIN_NAME}}/` with the subdirs listed above
 - [ ] **Delete this checklist** — once all items are ticked, remove the Register-Me section from this file

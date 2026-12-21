@@ -74,7 +74,7 @@ agents are activated.
 Add the new lead to the routing table in `.claude/agents/master-orchestrator.md`. Define
 which request types route to this lead.
 
-**8. Update `CLAUDE.md`**
+**8. Update `AGENTS.md`**
 
 - Add the domain to the Architecture table.
 - Add the focus key and any combos to the Focus System table.
@@ -144,8 +144,8 @@ describe what steps Claude should perform when invoked.
 **1. Create the skill directory and file**
 
 ```bash
-mkdir -p .claude/skills/{skill-name}
-cp _templates/skill.template.md .claude/skills/{skill-name}/SKILL.md
+mkdir -p .agents/skills/{skill-name}
+cp _templates/skill.template.md .agents/skills/{skill-name}/SKILL.md
 ```
 
 The directory name **must** equal the `name:` value in the frontmatter (kebab-case, unquoted).
@@ -159,7 +159,7 @@ The directory name **must** equal the `name:` value in the frontmatter (kebab-ca
 **3. Register the skill**
 
 - Add it to the Skills table in `system/registry.md`.
-- Add a row to the Slash Commands table in `CLAUDE.md`.
+- Add a row to the Slash Commands table in `AGENTS.md`.
 - Add it to the Skills table in the relevant domain `_index.md`.
 
 ---
@@ -215,6 +215,6 @@ custom rules beyond the four built-in modules.
 
 | Task | Key files touched |
 |------|-----------------|
-| Add domain | `{domain}/_index.md`, `.claude/agents/{domain}-lead.md`, `.claude/agents/{domain}-agent.md`, `system/registry.md`, `system/active-context.md`, `CLAUDE.md`, `master-orchestrator.md` |
+| Add domain | `{domain}/_index.md`, `.claude/agents/{domain}-lead.md`, `.claude/agents/{domain}-agent.md`, `system/registry.md`, `system/active-context.md`, `AGENTS.md`, `master-orchestrator.md` |
 | Add agent | `.claude/agents/{agent}.md`, parent lead, `system/registry.md`, domain `_index.md` |
-| Add skill | `.claude/skills/{skill}/SKILL.md`, `system/registry.md`, `CLAUDE.md`, domain `_index.md` |
+| Add skill | `.agents/skills/{skill}/SKILL.md`, `system/registry.md`, `AGENTS.md`, domain `_index.md` |

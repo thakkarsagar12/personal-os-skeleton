@@ -31,7 +31,7 @@ and only then does the next question appear.
 
 ### Question Sequence
 
-1. **Name** — "What is your name? (This appears in CLAUDE.md as `{{USER_NAME}}`)"
+1. **Name** — "What is your name? (This appears in AGENTS.md as `{{USER_NAME}}`)"
 2. **Role / what you do** — "How would you describe what you do? (becomes `{{USER_ROLE}}`)"
 3. **Project name** — "What would you like to call this Personal OS instance? (becomes `{{PROJECT_NAME}}`)"
 4. **North-star goal** — "In one sentence, what is your north-star goal — the single outcome
@@ -62,7 +62,7 @@ and only then does the next question appear.
 Once all answers are collected the skill performs the following writes in order.
 All substitutions are exact string replacements — no surrounding text is changed.
 
-### 1. `CLAUDE.md`
+### 1. `AGENTS.md`
 
 Replace every occurrence of:
 - `{{PROJECT_NAME}}` → user's project name
@@ -152,7 +152,7 @@ This ensures the PII scanner catches any accidental personal data in future comm
 ## /init-os complete
 
 Profile written to profile.md.
-Placeholders substituted across: CLAUDE.md, system/goal-compass.md,
+Placeholders substituted across: AGENTS.md, system/goal-compass.md,
   system/active-context.md, domain _index files, study roadmaps.
 Rule modules enabled: [list]
 

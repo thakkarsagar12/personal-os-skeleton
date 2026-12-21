@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Contract test for .claude/skills/init-os/SKILL.md
+# Contract test for .agents/skills/init-os/SKILL.md
 # Sourced by tests/run.sh — uses assert_ok / assert_err / assert_eq helpers.
 
-F="$(dirname "${BASH_SOURCE[0]}")/../.claude/skills/init-os/SKILL.md"
+F="$(dirname "${BASH_SOURCE[0]}")/../.agents/skills/init-os/SKILL.md"
 
 # File exists
 assert_ok test -f "$F"

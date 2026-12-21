@@ -86,7 +86,7 @@ Specialists run on `sonnet` and typically do not need the `Task` tool.
 
 ## Slash Commands (Skills)
 
-Skills live in `.claude/skills/`. Each skill directory contains a `SKILL.md` that defines
+Skills live in `.agents/skills/`. Each skill directory contains a `SKILL.md` that defines
 the execution steps for that slash command.
 
 | Skill | Command | Purpose |
@@ -100,7 +100,7 @@ the execution steps for that slash command.
 | `backlinks` | `/backlinks [entity]` | Show files referencing an entity via `[[wiki-link]]` |
 | `lint` | `/lint [--fix] [path]` | KB audit — orphans, broken links, stale dates |
 
-Additional built-in commands (defined in `CLAUDE.md`, not a `SKILL.md` file):
+Additional built-in commands (defined in `AGENTS.md`, not a `SKILL.md` file):
 
 | Command | Purpose |
 |---------|---------|
@@ -250,5 +250,5 @@ master-orchestrator collects all lead outputs → unified response to user
 ## Canonical Reference
 
 - `system/registry.md` — single source of truth for all agents, skills, rules, and paths
-- `CLAUDE.md` — master instructions file read by Claude Code at session start
+- `AGENTS.md` — master instructions file read by Claude Code (via `CLAUDE.md`), Codex and Antigravity at session start
 - `system/memory-db.md` — full memory DB architecture and CLI reference

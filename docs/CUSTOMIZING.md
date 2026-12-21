@@ -15,10 +15,10 @@ directly.
 
 | Token | Where It Appears | What to Set |
 |-------|-----------------|------------|
-| `{{USER_NAME}}` | `CLAUDE.md`, agent files | Your name |
-| `{{USER_ROLE}}` | `CLAUDE.md` | Your current role or title |
-| `{{PROJECT_NAME}}` | `CLAUDE.md` | A name for your Personal OS instance |
-| `{{NORTH_STAR}}` | `CLAUDE.md`, `system/goal-compass.md` | Your single overarching objective |
+| `{{USER_NAME}}` | `AGENTS.md`, agent files | Your name |
+| `{{USER_ROLE}}` | `AGENTS.md` | Your current role or title |
+| `{{PROJECT_NAME}}` | `AGENTS.md` | A name for your Personal OS instance |
+| `{{NORTH_STAR}}` | `AGENTS.md`, `system/goal-compass.md` | Your single overarching objective |
 | `{{PILLAR_1}}` | `system/goal-compass.md` | Name of your first goal pillar |
 | `{{PILLAR_2}}` | `system/goal-compass.md` | Name of your second goal pillar |
 | `{{PILLAR_3}}` | `system/goal-compass.md` | Name of your third goal pillar |
@@ -45,7 +45,7 @@ Open the relevant file and do a find-and-replace. Tokens follow the pattern `{{T
 After editing, verify with:
 
 ```bash
-grep -rn '{{' CLAUDE.md system/goal-compass.md   # check for unfilled tokens
+grep -rn '{{' AGENTS.md system/goal-compass.md   # check for unfilled tokens
 ```
 
 ---
@@ -141,7 +141,7 @@ The short version:
 
 1. Copy `_templates/domain/_index.md` to `{domain-name}/_index.md`.
 2. Create a lead agent and at least one specialist agent.
-3. Register in `system/registry.md`, `system/active-context.md`, `CLAUDE.md`, and
+3. Register in `system/registry.md`, `system/active-context.md`, `AGENTS.md`, and
    `master-orchestrator.md`.
 4. Work through the Register-Me checklist in the domain `_index.md`.
 
@@ -149,11 +149,11 @@ The short version:
 
 ## Focus Combos
 
-Built-in combos are defined in `CLAUDE.md` and `system/active-context.md`. To add a custom
+Built-in combos are defined in `AGENTS.md` and `system/active-context.md`. To add a custom
 combo:
 
 1. Open `system/active-context.md` and add a row to the combos table.
-2. Open `CLAUDE.md` and add a row to the Focus System combos table.
+2. Open `AGENTS.md` and add a row to the Focus System combos table.
 
 Example custom combo entry:
 
@@ -165,14 +165,14 @@ Example custom combo entry:
 
 ## Communication Style
 
-Core communication behaviors are baked into `CLAUDE.md` and apply to all agents:
+Core communication behaviors are baked into `AGENTS.md` and apply to all agents:
 
 - One question at a time — never multiple questions in a single message.
 - Lead with the answer. Short by default.
 - Bullets and tables over prose.
 
 These are **not** rule modules — they cannot be disabled via `system/rules.md`. If you want
-different defaults, edit the Communication Rules section of `CLAUDE.md` directly.
+different defaults, edit the Communication Rules section of `AGENTS.md` directly.
 
 ---
 

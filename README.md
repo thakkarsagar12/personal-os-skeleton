@@ -5,12 +5,12 @@
 <h1 align="center">Personal OS Skeleton</h1>
 
 <p align="center">
-  A privacy-safe, forkable <strong>Personal OS</strong> for Claude Code — your life as a multi-agent markdown system.
+  A privacy-safe, forkable <strong>Personal OS</strong> for Claude Code, Codex and Antigravity — your life as a multi-agent markdown system.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="License: MIT">
-  <img src="https://img.shields.io/badge/built%20with-Claude%20Code-orange?style=flat" alt="Built with Claude Code">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-orange?style=flat" alt="Works with Claude Code, Codex and Antigravity">
   <img src="https://img.shields.io/badge/privacy-scan--core%20%2B%20pre--push%20%2B%20CI-green?style=flat" alt="Privacy: scan-core + pre-push + CI">
   <img src="https://img.shields.io/badge/status-forkable%20skeleton-lightgrey?style=flat" alt="Status: forkable skeleton">
 </p>
@@ -49,6 +49,22 @@ The skeleton gives you:
 
 ---
 
+## Works with your agent
+
+One set of files serves every tool. Edit `AGENTS.md` and `.agents/skills/` only.
+
+| Tool | Instructions | Skills | Run a command |
+|------|--------------|--------|---------------|
+| Claude Code | `CLAUDE.md` → imports `AGENTS.md` | `.claude/skills` → symlink to `.agents/skills` | `/morning` |
+| Codex | `AGENTS.md` | `.agents/skills` | `$morning` |
+| Antigravity | `AGENTS.md` | `.agents/skills` | `/morning` |
+
+Other tools that read `AGENTS.md` (Cursor, Copilot, ...) get the instructions too.
+
+> **Windows:** `.claude/skills` is a symlink. Enable Developer Mode and clone with `git clone -c core.symlinks=true ...`.
+
+---
+
 ## Quickstart
 
 ```bash
@@ -57,11 +73,11 @@ git clone <your-fork-url> my-personal-os
 cd my-personal-os
 make init          # runs setup.sh — installs git hook, checks deps
 
-# 2. Open in Claude Code
-code .             # or: claude .
+# 2. Open your agent in the folder
+claude             # or: codex / agy
 
 # 3. Personalise
-# Inside Claude Code, run:
+# Inside your agent, run (Codex: use $ instead of /):
 /init-os           # guided setup — fills in your name, domains, goal
 # Then start your first day:
 /morning           # daily briefing
@@ -117,7 +133,9 @@ See [`PRIVACY.md`](PRIVACY.md) for the full discipline.
 
 ```
 .
-├── CLAUDE.md                  # Claude Code instructions (customise this)
+├── AGENTS.md                  # agent instructions for every tool (customise this)
+├── CLAUDE.md                  # one line: imports AGENTS.md for Claude Code
+├── .agents/skills/            # skills (slash commands) for every tool
 ├── Makefile                   # init / doctor / scan / test / help
 ├── setup.sh                   # first-run setup
 ├── daily-ops/                 # tasks, habits, routines, reviews
@@ -134,7 +152,7 @@ See [`PRIVACY.md`](PRIVACY.md) for the full discipline.
 
 ## Requirements
 
-- Claude Code CLI
+- One agent CLI: Claude Code, Codex or Antigravity
 - `bash`, `git`, `python3` (≥ 3.10 recommended)
 - Optional: Docker (for memory DB), MCP servers (calendar, email, etc.)
 

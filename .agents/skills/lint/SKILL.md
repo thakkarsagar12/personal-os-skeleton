@@ -35,7 +35,7 @@ Every `.md` file is classified into one of three types:
 |------|----------|---------|
 | **Wiki node** | Has `[[wiki-links]]` to/from other files; or is an entity/concept page | `second-brain/notes/*.md`, entity pages |
 | **Log entry** | Filename is date-prefixed (`YYYY-MM-DD`) or contains a timestamp | `daily-ops/reviews/2026-01-15.md`, `second-brain/inbox/*.md` |
-| **State file** | System/config file consumed by agents or slash commands | `system/*.md`, `*/_index.md`, `CLAUDE.md` |
+| **State file** | System/config file consumed by agents or slash commands | `system/*.md`, `*/_index.md`, `AGENTS.md` |
 
 Classification is used to tune orphan detection — log entries are expected to be standalone; wiki nodes should have backlinks.
 

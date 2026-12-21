@@ -5,8 +5,8 @@
 #   3. Identical to the DIRECTORY name that contains this SKILL.md
 #
 # Example:
-#   Directory: .claude/skills/weekly-review/
-#   File:      .claude/skills/weekly-review/SKILL.md
+#   Directory: .agents/skills/weekly-review/
+#   File:      .agents/skills/weekly-review/SKILL.md
 #   name:      weekly-review          ← unquoted, kebab-case, matches directory
 #
 # Replace {{SKILL_NAME}} below with your actual kebab-case skill name.
@@ -23,7 +23,7 @@ description: "One-sentence description of what this skill does and when to use i
 
   WHERE TO SAVE THIS FILE
   ========================
-  .claude/skills/{{SKILL_NAME}}/SKILL.md
+  .agents/skills/{{SKILL_NAME}}/SKILL.md
   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   The directory name MUST equal the `name:` value in the frontmatter.
   If they diverge, the skill will not be found by the slash command.
@@ -43,10 +43,10 @@ description: "One-sentence description of what this skill does and when to use i
 
   REGISTERING THIS SKILL
   =======================
-  1. Save this file as `.claude/skills/{{SKILL_NAME}}/SKILL.md`
+  1. Save this file as `.agents/skills/{{SKILL_NAME}}/SKILL.md`
      ({{SKILL_NAME}} must be kebab-case and match `name:` above).
   2. Add it to the Skills table in the domain `_index.md`.
-  3. Add it to the slash commands table in `CLAUDE.md`.
+  3. Add it to the slash commands table in `AGENTS.md`.
   ============================================================ -->
 
 # {{SKILL_NAME}} (`/{{SKILL_NAME}}`)

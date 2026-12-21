@@ -7,7 +7,7 @@ purpose: Rule framework overview + opt-in module index. Full rule bodies live in
 
 This file describes how rules work in Personal OS and indexes the available opt-in modules.
 
-Rule bodies are NOT defined here — they live in `system/rules/`. This keeps CLAUDE.md and
+Rule bodies are NOT defined here — they live in `system/rules/`. This keeps AGENTS.md and
 core system files lean while still making each rule auditable and version-controlled.
 
 ---
@@ -19,7 +19,7 @@ or focus mode is active. They are applied by the master-orchestrator and domain 
 
 **Two layers:**
 
-1. **Core behaviors** — Baked into CLAUDE.md (always active, non-configurable here):
+1. **Core behaviors** — Baked into AGENTS.md (always active, non-configurable here):
    response formatting, communication style, one-question-at-a-time protocol.
 
 2. **Opt-in modules** — Defined in `system/rules/*.md`. Each module is **disabled by default**
