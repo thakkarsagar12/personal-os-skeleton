@@ -100,7 +100,7 @@ Configure which project labels to sync by editing `PROJECTS` in `bridge.py`.
 
 **PRIVACY HAZARD — READ THIS BEFORE SHARING YOUR FORK:**
 
-> **NEVER commit `docker-data/` or `memory/` directories.** These directories contain your
+> **Do not commit `docker-data/` or `memory/` directories.** These directories contain your
 > actual conversation history and database files. They are excluded from the skeleton's
 > `.gitignore` by default — do not override that.
 

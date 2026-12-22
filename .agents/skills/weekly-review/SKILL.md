@@ -76,11 +76,19 @@ Propose 1-3 specific commitments for next week, derived from:
 - Goal compass pillar(s) that didn't move this week
 - Any pattern that should be addressed
 
-### Step 8 — Write Summary
+### Step 8 — Model and Cost Check
+
+Read `system/model-audit.md` and `"model"` in `.claude/settings.json`. Ask one question: "Still on `<model>`? Any change in the model you use, or in what it costs you?"
+
+- **Model changed** (you switched, or a new release now sits behind the same alias): update `"model"` in `.claude/settings.json`, run `/doctor prompt-audit`, show the lines it would cut, apply only the ones you approve, then set `model:` and `audited:` (today) in `system/model-audit.md`.
+- **Cost too high:** suggest the cheaper tier for routine work next week (`sonnet` for daily use, `haiku` for sweeps), and keep the expensive model for the few tasks that need it.
+- **No change:** one line, "Model: `<model>`, audited `<date>`", and move on.
+
+### Step 9 — Write Summary
 
 Write the review to `daily-ops/reviews/weekly/{YYYY-WNN}.md` (ISO week number).
 
-### Step 9 — Output Format
+### Step 10 — Output Format
 
 ```
 ## Weekly Review — {Mon YYYY-MM-DD} to {Sun YYYY-MM-DD}
@@ -101,6 +109,9 @@ Write the review to `daily-ops/reviews/weekly/{YYYY-WNN}.md` (ISO week number).
 Active: N / Cap: 3
 Parked → backlog: Item X, Item Y
 
+### Model
+{model}, audited {date}{, cut N lines | , cheaper tier suggested}
+
 ### Next Week
 1. {Commitment}
 2. {Commitment}
@@ -118,6 +129,7 @@ Parked → backlog: Item X, Item Y
 | Backlog | `daily-ops/tasks/backlog.md` | Overflow from priority cap |
 | Elimination rule | `system/rules/active/elimination.md` | Optional; default cap = 3 |
 | Goal compass | `system/goal-compass.md` | Guides next-week intentions |
+| Model audit | `system/model-audit.md` | Model in use and last `/doctor prompt-audit` date |
 
 ---
 

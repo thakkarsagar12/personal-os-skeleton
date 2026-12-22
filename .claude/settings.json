@@ -1,0 +1,18 @@
+{
+  "model": "sonnet",
+  "permissions": {
+    "defaultMode": "auto",
+    "deny": [
+      "Bash(git reset --hard*)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Read(**/.env)",
+      "Read(.env.*)",
+      "Read(~/.ssh/**)",
+      "RemoteTrigger"
+    ]
+  }
+}

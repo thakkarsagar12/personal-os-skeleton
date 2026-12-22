@@ -37,7 +37,7 @@ The pre-push git hook (`scripts/scan-core.sh`) will also block a push if these p
 
 ---
 
-## 3. MANDATORY: run `make scan` before sharing
+## 3. Run `make scan` before sharing
 
 Before you publish, push to a public remote, or share your fork with anyone, run:
 

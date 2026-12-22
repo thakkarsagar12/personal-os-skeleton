@@ -50,7 +50,8 @@ and only then does the next question appear.
 9. **Rule modules** — For each module listed in `system/rules.md` Module Index, ask one at
    a time: "Enable `elimination` rule? Caps weekly active priorities; overflows to backlog.
    (yes / no)" … repeat for `wellbeing-calibrator`, `spaced-repetition`, `date-awareness`.
-10. **Privacy identifiers** — Remind the user: "Before finishing, copy
+10. **Model and cost** — "Which Claude model will you use most? Cost matters, so the default is `sonnet`: strong enough for notes, captures and reviews at a fraction of the price. Pick `opus` for heavy design or coding, `haiku` for the lowest cost, or `fable` only when you need the strongest judgement and accept the highest cost. (default: sonnet)"
+11. **Privacy identifiers** — Remind the user: "Before finishing, copy
     `scripts/identifiers.example.txt` → `scripts/identifiers.txt` and add your own personal
     identifiers (name variants, email, phone). This keeps `bash scripts/scan-core.sh .`
     clean for your data."
@@ -103,7 +104,14 @@ For each rule module the user said "yes" to, open `system/rules.md` and update t
 This is the canonical mechanism — there is no `rules/active/` directory. The Module Index
 table in `system/rules.md` is the single source of truth for which rule modules are active.
 
-### 7. `profile.md` (new file, repo root)
+### 7. `.claude/settings.json` and `system/model-audit.md`
+
+- Set `"model"` in `.claude/settings.json` to the answer from question 10 (`sonnet` if blank). Use the alias, not a dated model ID, so new releases arrive on their own; the weekly review catches the change.
+- Keep `permissions.defaultMode` as `auto`. In auto mode a classifier approves routine actions, and the deny list blocks what you cannot take back: `git reset --hard`, force-push, `rm -rf` on absolute paths, reading `.env` and `~/.ssh`.
+- This OS runs on local sessions only. It never uses cloud sessions or cloud scheduled agents, and `RemoteTrigger` is denied.
+- In `system/model-audit.md` set `model:` to the chosen model. Leave `audited: never` until the first `/doctor prompt-audit`.
+
+### 8. `profile.md` (new file, repo root)
 
 Write a new file `profile.md` with:
 
@@ -161,7 +169,10 @@ Next steps:
    and add your identifiers (for scan-core privacy checks).
 2. Run: bash scripts/scan-core.sh .
 3. Run: bash tests/run.sh
-4. Commit: git add -A && git commit -m "init: personalise OS for {{USER_NAME}}"
+4. In Claude Code, run /doctor prompt-audit to remove instructions
+   your model does not need, then set audited: to today in
+   system/model-audit.md.
+5. Commit: git add -A && git commit -m "init: personalise OS for {{USER_NAME}}"
 ```
 
 ---
