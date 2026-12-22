@@ -1,5 +1,5 @@
 ---
-# CRITICAL CONVENTION: `name` MUST be:
+# `name` rules (the slash command finds the skill by it):
 #   1. Unquoted (no quotes around the value)
 #   2. kebab-case (lowercase, hyphens only — no spaces, no underscores)
 #   3. Identical to the DIRECTORY name that contains this SKILL.md
@@ -25,7 +25,7 @@ description: "One-sentence description of what this skill does and when to use i
   ========================
   .agents/skills/{{SKILL_NAME}}/SKILL.md
   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  The directory name MUST equal the `name:` value in the frontmatter.
+  The directory name must equal the `name:` value in the frontmatter.
   If they diverge, the skill will not be found by the slash command.
 
   HOW SKILLS ARE INVOKED

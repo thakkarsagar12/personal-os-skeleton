@@ -1,5 +1,5 @@
 ---
-# IMPORTANT: `name` must be unquoted kebab-case and MUST match the filename (without .md).
+# `name` is unquoted kebab-case and matches the filename (without .md); Claude Code finds the agent by it.
 # Example: if the file is `.claude/agents/finance-lead.md`, then name: finance-lead
 name: {{AGENT_NAME}}
 # Human-readable description used when the agent is listed or selected.
